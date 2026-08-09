@@ -8,9 +8,6 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
         rel="stylesheet">
-    <!-- Forminit SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/forminit@latest/dist/forminit.min.js">
-    </script>
     <style>
         /* Modern Design System & CSS Variables */
         :root {
@@ -63,7 +60,6 @@
             0% {
                 background-position: 0 0;
             }
-
             100% {
                 background-position: 0 100%;
             }
@@ -237,7 +233,6 @@
                 opacity: 0;
                 transform: scale(0.95);
             }
-
             to {
                 opacity: 1;
                 transform: scale(1);
@@ -399,7 +394,7 @@
             color: var(--text-main);
         }
 
-        /* Skills with Gradient Border */
+        /* Skills with Gradient Border - FIXED TAP ISSUES */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -422,6 +417,18 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            /* Fix tap issues */
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-item:active {
+            transform: scale(0.95);
+            transition: transform 0.1s ease;
         }
 
         .skill-item:hover {
@@ -434,6 +441,8 @@
             height: 45px;
             margin-bottom: 0.6rem;
             object-fit: contain;
+            pointer-events: none;
+            /* Prevent image from blocking taps */
         }
 
         .skill-item .name {
@@ -442,6 +451,8 @@
             color: var(--text-muted);
             letter-spacing: 1px;
             text-transform: uppercase;
+            pointer-events: none;
+            /* Prevent text from blocking taps */
         }
 
         .skills-grid>div:nth-child(3n+2) {
@@ -836,6 +847,10 @@
                 grid-template-columns: 1fr 1fr;
             }
 
+            .skills-grid>div:nth-child(3n+2) {
+                transform: translateY(0);
+            }
+
             .profile-photo-wrapper {
                 width: 160px;
                 height: 160px;
@@ -1131,7 +1146,7 @@
                 soon as possible.</p>
 
             <!-- Form -->
-            <form id="contactForm">
+            <form id="contactForm" action="https://forminit.com/5c61zg4fbmf" method="POST">
                 <div class="input-group">
                     <label>Name</label>
                     <input type="text" id="user_name" name="fi-sender-fullName" required placeholder="Your name">
@@ -1174,14 +1189,18 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // Mouse Tracking Glow Effect
+        // ============================================
+        // MOUSE GLOW EFFECT
+        // ============================================
         const glow = document.getElementById('mouseGlow');
         document.addEventListener('mousemove', (e) => {
             glow.style.left = e.clientX + 'px';
             glow.style.top = e.clientY + 'px';
         });
 
-        // Hamburger Menu Toggle
+        // ============================================
+        // HAMBURGER MENU
+        // ============================================
         const hamburger = document.getElementById('hamburger');
         const navMobile = document.getElementById('navMobile');
 
@@ -1202,48 +1221,44 @@
             link.addEventListener('click', closeMenu);
         });
 
-        // Smooth navigation highlight
+        // ============================================
+        // NAVIGATION HIGHLIGHT
+        // ============================================
         document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(link => {
-            link.addEventListener('click', function (e) {
-                document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(l => l.style.color =
-                    '');
+            link.addEventListener('click', function(e) {
+                document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(l => l.style.color = '');
                 this.style.color = '#f9fafb';
             });
         });
 
         // ============================================
-        // FORMINIT INTEGRATION
+        // FORMINIT - FIXED: Using standard form POST
         // ============================================
 
-        // Your Form ID
-        const FORM_ID = '5c61zg4fbmf';
+        // Get the form
+        const contactForm = document.getElementById('contactForm');
 
-        // Initialize Forminit
-        const forminit = new Forminit();
+        contactForm.addEventListener('submit', function(e) {
+            // Don't prevent default - let the form submit normally
+            // The form action is set to Forminit's endpoint
 
-        // Handle form submission
-        document.getElementById('contactForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            const btn = document.getElementById('submitBtn');
-            const btnText = document.getElementById('btnText');
-            const spinner = document.getElementById('spinner');
-            const form = this;
-            const successMsg = document.getElementById('successMsg');
-
-            // Get form values for validation
             const name = document.getElementById('user_name').value.trim();
             const email = document.getElementById('user_email').value.trim();
             const message = document.getElementById('user_message').value.trim();
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('spinner');
 
             // Validate
             if (!name || !email || !message) {
+                e.preventDefault();
                 alert('Please fill in all fields.');
-                return;
+                return false;
             }
             if (!email.includes('@') || !email.includes('.')) {
+                e.preventDefault();
                 alert('Please enter a valid email address.');
-                return;
+                return false;
             }
 
             // Show loading state
@@ -1251,33 +1266,26 @@
             btnText.textContent = 'Sending...';
             spinner.classList.add('active');
 
-            // Prepare FormData
-            const formData = new FormData(form);
-            formData.append('fi-sender-email', 'santhosh05092001@gmail.com');
+            // The form will submit to Forminit via standard POST
+            // Forminit will handle the rest and redirect back
+            // The success will be shown on return
 
-            // Submit to Forminit
-            forminit.submit(FORM_ID, formData)
-                .then(response => {
-                    console.log('Success:', response);
+            return true;
+        });
 
-                    // Hide form, show success
-                    form.style.display = 'none';
-                    successMsg.classList.add('show');
-
-                    // Reset button
-                    btn.disabled = false;
-                    btnText.textContent = 'Send Message';
-                    spinner.classList.remove('active');
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    alert('Something went wrong. Please try again or email me directly at santhosh05092001@gmail.com');
-
-                    // Reset button
-                    btn.disabled = false;
-                    btnText.textContent = 'Send Message';
-                    spinner.classList.remove('active');
-                });
+        // Check if we came back from Forminit success
+        // Forminit redirects back with a success parameter
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('success') === 'true') {
+                // Hide form, show success
+                const form = document.getElementById('contactForm');
+                const successMsg = document.getElementById('successMsg');
+                form.style.display = 'none';
+                successMsg.classList.add('show');
+                // Clean up URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
         });
     </script>
 </body>
