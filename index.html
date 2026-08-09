@@ -8,6 +8,9 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
         rel="stylesheet">
+    <!-- Forminit SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/forminit@latest/dist/forminit.min.js">
+    </script>
     <style>
         /* Modern Design System & CSS Variables */
         :root {
@@ -104,7 +107,7 @@
             z-index: -1;
         }
 
-        /* Header - Ben's Style */
+        /* Header with Hamburger Support */
         header {
             position: fixed;
             top: 0;
@@ -129,17 +132,23 @@
             -webkit-text-fill-color: transparent;
         }
 
-        nav a {
+        /* Desktop Navigation */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
-            margin-left: 2rem;
             font-weight: 600;
             position: relative;
             transition: color 0.3s;
             font-size: 0.95rem;
         }
 
-        nav a::after {
+        .nav-links a::after {
             content: '';
             position: absolute;
             bottom: -4px;
@@ -150,15 +159,92 @@
             transition: width 0.3s ease;
         }
 
-        nav a:hover::after {
+        .nav-links a:hover::after {
             width: 100%;
         }
 
-        nav a:hover {
+        .nav-links a:hover {
             color: var(--text-main);
         }
 
-        /* Hero Section - Ben's Personal Touch */
+        /* Hamburger Menu Button */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 5px;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--text-main);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Navigation */
+        .nav-links-mobile {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(3, 0, 20, 0.95);
+            backdrop-filter: blur(20px);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            z-index: 99;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .nav-links-mobile.active {
+            display: flex;
+        }
+
+        .nav-links-mobile a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links-mobile a:hover {
+            color: var(--text-main);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -224,7 +310,6 @@
             line-height: 1.8;
         }
 
-        /* Ben's Signature Button Style */
         .btn-cyber {
             display: inline-block;
             padding: 0.9rem 2.5rem;
@@ -245,7 +330,7 @@
             box-shadow: 0 10px 30px rgba(81, 162, 233, 0.3);
         }
 
-        /* About Section - Ben's Bio */
+        /* About Section */
         .about-section {
             padding: 6rem 8%;
             border-top: 1px solid var(--card-border);
@@ -258,7 +343,6 @@
             align-items: start;
         }
 
-        /* Profile Photo Styles */
         .profile-wrapper {
             display: flex;
             flex-direction: column;
@@ -345,8 +429,7 @@
             box-shadow: 0 10px 30px rgba(81, 162, 233, 0.15);
         }
 
-        .skill-item img,
-        .skill-item svg {
+        .skill-item img {
             width: 45px;
             height: 45px;
             margin-bottom: 0.6rem;
@@ -361,7 +444,6 @@
             text-transform: uppercase;
         }
 
-        /* Offset the middle column for staggered look */
         .skills-grid>div:nth-child(3n+2) {
             transform: translateY(-15px);
         }
@@ -616,6 +698,60 @@
             min-height: 120px;
         }
 
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-message .icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .success-message h3 {
+            color: #4ade80;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-message p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .form-hidden {
+            display: none !important;
+        }
+
+        /* Spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.6s linear infinite;
+            margin: 0 auto;
+        }
+
+        .spinner.active {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
         /* Footer */
         footer {
             padding: 3rem 8%;
@@ -664,6 +800,10 @@
                 grid-template-columns: repeat(3, 1fr);
             }
 
+            .skills-grid>div:nth-child(3n+2) {
+                transform: translateY(0);
+            }
+
             .hero h1 {
                 font-size: 2.8rem;
             }
@@ -680,15 +820,20 @@
                 flex-direction: column;
                 gap: 0.25rem;
             }
+
+            /* Show hamburger on tablet */
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+            }
         }
 
         @media (max-width: 600px) {
             .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .skills-grid>div:nth-child(3n+2) {
-                transform: translateY(0);
+                grid-template-columns: 1fr 1fr;
             }
 
             .profile-photo-wrapper {
@@ -698,11 +843,6 @@
 
             header {
                 padding: 1rem 5%;
-            }
-
-            nav a {
-                margin-left: 1rem;
-                font-size: 0.8rem;
             }
 
             .hero {
@@ -719,6 +859,34 @@
             .project-grid {
                 grid-template-columns: 1fr;
             }
+
+            .contact-box {
+                padding: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+
+            .skill-item {
+                padding: 1rem 0.5rem;
+            }
+
+            .skill-item img {
+                width: 35px;
+                height: 35px;
+            }
         }
     </style>
 </head>
@@ -729,16 +897,35 @@
     <div class="mouse-glow" id="mouseGlow"></div>
     <div class="ambient-glow-1"></div>
     <div class="ambient-glow-2"></div>
-    <!-- Header Navigation -->
+
+    <!-- Header Navigation with Hamburger -->
     <header>
         <div class="logo">Santhosh.dev</div>
-        <nav>
+
+        <!-- Desktop Navigation -->
+        <nav class="nav-links">
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </nav>
+
+        <!-- Hamburger Menu Button -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
     </header>
+
+    <!-- Mobile Navigation -->
+    <div class="nav-links-mobile" id="navMobile">
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#experience" onclick="closeMenu()">Experience</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </div>
+
     <!-- Hero Section -->
     <section class="hero" id="home">
         <span class="badge">✦ Full Stack Developer</span>
@@ -750,13 +937,12 @@
             JavaScript, React and all things web development.</p>
         <a href="#projects" class="btn-cyber">View My Work →</a>
     </section>
+
     <!-- About Section -->
     <section class="about-section" id="about">
         <div class="about-grid">
-            <!-- Left Column: Profile Photo + About Text -->
             <div>
                 <div class="profile-wrapper">
-                    <!-- Profile Photo with Gradient Border -->
                     <div class="profile-photo-wrapper">
                         <div class="profile-photo">
                             <img src="https://res.cloudinary.com/llezgjxy/image/upload/v1786282987/santhosh_profile.png"
@@ -781,13 +967,11 @@
                     </div>
                 </div>
             </div>
-            <!-- Right Column: Skills Grid -->
             <div>
                 <h2
                     style="font-size: 2.2rem; font-weight: 300; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--ben-blue), var(--ben-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
                     Skills</h2>
                 <div class="skills-grid">
-                    <!-- Row 1 -->
                     <div class="skill-item">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
                             alt="React">
@@ -803,7 +987,6 @@
                             alt="JavaScript">
                         <span class="name">JavaScript</span>
                     </div>
-                    <!-- Row 2 -->
                     <div class="skill-item">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
                             alt="Node.js">
@@ -819,7 +1002,6 @@
                             alt="MongoDB">
                         <span class="name">MongoDB</span>
                     </div>
-                    <!-- Row 3 -->
                     <div class="skill-item">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
                             alt="HTML">
@@ -834,7 +1016,6 @@
                             style="filter: invert(1);" alt="AWS">
                         <span class="name">AWS</span>
                     </div>
-                    <!-- Row 4 (Center Item) -->
                     <div></div>
                     <div class="skill-item">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
@@ -845,13 +1026,13 @@
             </div>
         </div>
     </section>
+
     <!-- Experience Section -->
     <section class="experience-section" id="experience">
         <div class="section-header">
             <h2>Experience</h2>
         </div>
         <div class="experience-grid">
-            <!-- Experience 1 -->
             <div class="experience-card">
                 <div class="exp-header">
                     <div>
@@ -872,7 +1053,6 @@
                         completion.</li>
                 </ul>
             </div>
-            <!-- Experience 2 -->
             <div class="experience-card">
                 <div class="exp-header">
                     <div>
@@ -896,13 +1076,13 @@
             </div>
         </div>
     </section>
+
     <!-- Projects Section -->
     <section class="projects" id="projects">
         <div class="section-header">
             <h2>Projects</h2>
         </div>
         <div class="project-grid">
-            <!-- Project 1 - React Web Application -->
             <div class="project-card">
                 <div>
                     <div class="project-icon">⚛️</div>
@@ -922,7 +1102,6 @@
                     <a href="#">Learn More</a>
                 </div>
             </div>
-            <!-- Project 2 - Spotify Song Prediction ML Model -->
             <div class="project-card">
                 <div>
                     <div class="project-icon">🎵</div>
@@ -943,29 +1122,45 @@
             </div>
         </div>
     </section>
-    <!-- Contact Section -->
+
+    <!-- Contact Section with Forminit -->
     <section class="contact-section" id="contact">
         <div class="contact-box">
             <h2>Contact</h2>
             <p class="subtitle">Have a question or want to work together? Leave your details and I'll get back to you as
                 soon as possible.</p>
-            <form action="https://formspree.io/f/xdoprgpv" method="POST">
+
+            <!-- Form -->
+            <form id="contactForm">
                 <div class="input-group">
                     <label>Name</label>
-                    <input type="text" name="name" required placeholder="Your name">
+                    <input type="text" id="user_name" name="fi-sender-fullName" required placeholder="Your name">
                 </div>
                 <div class="input-group">
                     <label>Email</label>
-                    <input type="email" name="email" required placeholder="you@email.com">
+                    <input type="email" id="user_email" name="fi-sender-email" required placeholder="you@email.com">
                 </div>
                 <div class="input-group">
                     <label>Message</label>
-                    <textarea name="message" rows="4" required placeholder="Tell me about your project..."></textarea>
+                    <textarea id="user_message" name="fi-text-message" rows="4" required
+                        placeholder="Tell me about your project..."></textarea>
                 </div>
-                <button type="submit" class="btn-cyber" style="width: 100%; text-align: center;">Send Message</button>
+                <button type="submit" class="btn-cyber" id="submitBtn"
+                    style="width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                    <span id="btnText">Send Message</span>
+                    <span class="spinner" id="spinner"></span>
+                </button>
             </form>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMsg">
+                <span class="icon">✅</span>
+                <h3>Message Sent!</h3>
+                <p>Thank you for reaching out. I'll get back to you as soon as possible.</p>
+            </div>
         </div>
     </section>
+
     <!-- Footer -->
     <footer>
         <div class="footer-socials">
@@ -976,6 +1171,7 @@
         </div>
         <p class="copyright">SANTHOSH KUMAR ©2024</p>
     </footer>
+
     <!-- Interactive Scripts -->
     <script>
         // Mouse Tracking Glow Effect
@@ -984,28 +1180,104 @@
             glow.style.left = e.clientX + 'px';
             glow.style.top = e.clientY + 'px';
         });
+
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMobile = document.getElementById('navMobile');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMobile.classList.toggle('active');
+            document.body.style.overflow = navMobile.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            navMobile.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links-mobile a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
         // Smooth navigation highlight
-        document.querySelectorAll('nav a').forEach(link => {
+        document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(link => {
             link.addEventListener('click', function (e) {
-                document.querySelectorAll('nav a').forEach(l => l.style.color = '');
+                document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(l => l.style.color =
+                    '');
                 this.style.color = '#f9fafb';
             });
         });
-        // Form validation
-        document.querySelector('form').addEventListener('submit', function (e) {
-            const name = this.querySelector('input[name="name"]').value.trim();
-            const email = this.querySelector('input[name="email"]').value.trim();
-            const message = this.querySelector('textarea[name="message"]').value.trim();
+
+        // ============================================
+        // FORMINIT INTEGRATION
+        // ============================================
+
+        // Your Form ID
+        const FORM_ID = '5c61zg4fbmf';
+
+        // Initialize Forminit
+        const forminit = new Forminit();
+
+        // Handle form submission
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('spinner');
+            const form = this;
+            const successMsg = document.getElementById('successMsg');
+
+            // Get form values for validation
+            const name = document.getElementById('user_name').value.trim();
+            const email = document.getElementById('user_email').value.trim();
+            const message = document.getElementById('user_message').value.trim();
+
+            // Validate
             if (!name || !email || !message) {
-                e.preventDefault();
                 alert('Please fill in all fields.');
                 return;
             }
             if (!email.includes('@') || !email.includes('.')) {
-                e.preventDefault();
                 alert('Please enter a valid email address.');
                 return;
             }
+
+            // Show loading state
+            btn.disabled = true;
+            btnText.textContent = 'Sending...';
+            spinner.classList.add('active');
+
+            // Prepare FormData
+            const formData = new FormData(form);
+            formData.append('fi-sender-email', 'santhosh05092001@gmail.com');
+
+            // Submit to Forminit
+            forminit.submit(FORM_ID, formData)
+                .then(response => {
+                    console.log('Success:', response);
+
+                    // Hide form, show success
+                    form.style.display = 'none';
+                    successMsg.classList.add('show');
+
+                    // Reset button
+                    btn.disabled = false;
+                    btnText.textContent = 'Send Message';
+                    spinner.classList.remove('active');
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Something went wrong. Please try again or email me directly at santhosh05092001@gmail.com');
+
+                    // Reset button
+                    btn.disabled = false;
+                    btnText.textContent = 'Send Message';
+                    spinner.classList.remove('active');
+                });
         });
     </script>
 </body>
