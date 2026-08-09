@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santhosh Kumar - Full Stack Developer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Modern Design System & CSS Variables */
+        :root {
+            --bg-color: #030014;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary-accent: #6366f1;
+            --secondary-accent: #d946ef;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --ben-blue: #51a2e9;
+            --ben-pink: #ff4d5a;
+            --ben-purple: #a878a2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- ADVANCED BACKGROUND SYSTEM --- */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image:
+                linear-gradient(rgba(81, 162, 233, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(81, 162, 233, 0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(25deg);
+            transform-origin: top;
+            animation: gridMove 20s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 0 100%;
+            }
+        }
+
+        /* Dynamic Liquid Aura Glow */
+        .mouse-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(81, 162, 233, 0.12) 0%, rgba(168, 120, 162, 0.05) 40%, transparent 70%);
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+            transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Ambient Glows with Ben's colors */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(168, 120, 162, 0.12) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: -1;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(81, 162, 233, 0.10) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: -1;
+        }
+
+        /* Header - Ben's Style */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: rgba(3, 0, 20, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--ben-blue), var(--ben-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--ben-blue);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section - Ben's Personal Touch */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 8%;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(81, 162, 233, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: #a5b4fc;
+            font-size: 0.85rem;
+            font-weight: 600;
+            width: fit-content;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 4.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .highlight {
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--ben-blue) 30%, var(--ben-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 .highlight-pink {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--ben-purple), var(--ben-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        /* Ben's Signature Button Style */
+        .btn-cyber {
+            display: inline-block;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            background: transparent;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--ben-blue);
+            transition: all 0.3s ease;
+            width: fit-content;
+            cursor: pointer;
+        }
+
+        .btn-cyber:hover {
+            background: var(--ben-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(81, 162, 233, 0.3);
+        }
+
+        /* About Section - Ben's Bio */
+        .about-section {
+            padding: 6rem 8%;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* Profile Photo Styles */
+        .profile-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile-photo-wrapper {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            background-image: linear-gradient(#1a1a1a, #1a1a1a), radial-gradient(circle at top left, #51a2e9, #ff4d5a);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            padding: 6px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-photo-wrapper:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 40px rgba(81, 162, 233, 0.2);
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p strong {
+            color: var(--text-main);
+        }
+
+        /* Skills with Gradient Border */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            background: #121212;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-image: linear-gradient(#121212, #121212),
+                radial-gradient(circle at top left, #51a2e9, #ff4d5a);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(81, 162, 233, 0.15);
+        }
+
+        .skill-item img,
+        .skill-item svg {
+            width: 45px;
+            height: 45px;
+            margin-bottom: 0.6rem;
+            object-fit: contain;
+        }
+
+        .skill-item .name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Offset the middle column for staggered look */
+        .skills-grid>div:nth-child(3n+2) {
+            transform: translateY(-15px);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 6rem 8%;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--ben-blue), var(--ben-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            border-color: rgba(81, 162, 233, 0.4);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .project-card .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .project-card h3 span {
+            font-weight: 300;
+            color: var(--text-muted);
+            font-size: 1rem;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50px;
+            color: #a5b4fc;
+            border: 1px solid var(--card-border);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-links {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            color: var(--ben-blue);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .project-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Experience Section */
+        .experience-section {
+            padding: 6rem 8%;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .experience-grid {
+            display: grid;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .experience-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover {
+            border-color: rgba(81, 162, 233, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+        }
+
+        .experience-card .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card .exp-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .experience-card .exp-company {
+            color: var(--ben-blue);
+            font-weight: 600;
+        }
+
+        .experience-card .exp-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .experience-card .exp-location {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            margin-top: 1rem;
+            padding: 0;
+        }
+
+        .experience-card ul li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--ben-blue);
+            font-weight: 700;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 6rem 8%;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 3.5rem;
+            border-radius: 32px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .contact-box h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .contact-box .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: var(--ben-blue);
+            box-shadow: 0 0 20px rgba(81, 162, 233, 0.1);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 8%;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: var(--text-main);
+        }
+
+        .copyright {
+            color: #555;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .profile-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 2rem;
+            }
+
+            .experience-card .exp-header {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid>div:nth-child(3n+2) {
+                transform: translateY(0);
+            }
+
+            .profile-photo-wrapper {
+                width: 160px;
+                height: 160px;
+            }
+
+            header {
+                padding: 1rem 5%;
+            }
+
+            nav a {
+                margin-left: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 0 5%;
+            }
+
+            .projects,
+            .about-section,
+            .experience-section,
+            .contact-section {
+                padding: 4rem 5%;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Backing Systems -->
+    <div class="bg-grid"></div>
+    <div class="mouse-glow" id="mouseGlow"></div>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">Santhosh.dev</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <span class="badge">✦ Full Stack Developer</span>
+        <h1>
+            Hello, I'm <span class="highlight">Santhosh</span>.<br>
+            <span class="highlight-pink">Full Stack</span> Web Developer
+        </h1>
+        <p>Fully committed to the philosophy of life-long learning, I'm a full stack developer with a deep passion for
+            JavaScript, React and all things web development.</p>
+        <a href="#projects" class="btn-cyber">View My Work →</a>
+    </section>
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-grid">
+            <!-- Left Column: Profile Photo + About Text -->
+            <div>
+                <div class="profile-wrapper">
+                    <!-- Profile Photo with Gradient Border -->
+                    <div class="profile-photo-wrapper">
+                        <div class="profile-photo">
+                            <img src="https://res.cloudinary.com/llezgjxy/image/upload/v1786282987/santhosh_profile.png"
+                                alt="Santhosh Kumar">
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <h2
+                            style="font-size: 2.2rem; font-weight: 300; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--ben-blue), var(--ben-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            About Me</h2>
+                        <p>
+                            <strong>Fully committed</strong> to the philosophy of life-long learning, I'm a full stack
+                            developer with a deep passion for JavaScript, React and all things web development.
+                        </p>
+                        <p>
+                            The unique combination of creativity, logic, technology and never running out of new things
+                            to discover, drives my excitement and passion for web development.
+                        </p>
+                        <p>
+                            When I'm not at my computer I like to spend my time reading, keeping fit and playing guitar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Skills Grid -->
+            <div>
+                <h2
+                    style="font-size: 2.2rem; font-weight: 300; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--ben-blue), var(--ben-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Skills</h2>
+                <div class="skills-grid">
+                    <!-- Row 1 -->
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                            alt="React">
+                        <span class="name">React</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                            alt="Python">
+                        <span class="name">Python</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                            alt="JavaScript">
+                        <span class="name">JavaScript</span>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+                            alt="Node.js">
+                        <span class="name">Node.js</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+                            style="filter: invert(1);" alt="Express.js">
+                        <span class="name">Express.js</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
+                            alt="MongoDB">
+                        <span class="name">MongoDB</span>
+                    </div>
+                    <!-- Row 3 -->
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                            alt="HTML">
+                        <span class="name">HTML</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+                        <span class="name">CSS</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
+                            style="filter: invert(1);" alt="AWS">
+                        <span class="name">AWS</span>
+                    </div>
+                    <!-- Row 4 (Center Item) -->
+                    <div></div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                        <span class="name">Git</span>
+                    </div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Experience Section -->
+    <section class="experience-section" id="experience">
+        <div class="section-header">
+            <h2>Experience</h2>
+        </div>
+        <div class="experience-grid">
+            <!-- Experience 1 -->
+            <div class="experience-card">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">Full Stack Developer</div>
+                        <div class="exp-company">KRZ Technologies</div>
+                    </div>
+                    <div>
+                        <div class="exp-date">September 2024 – Present</div>
+                        <div class="exp-location">Vellore, India</div>
+                    </div>
+                </div>
+                <ul>
+                    <li>Contributed to the design and development of selected frontend modules for the company's
+                        official website, including responsive layouts and user interface enhancements using React.</li>
+                    <li>Supported the development and maintenance of a service-based web application projects using
+                        React within a collaborative development environment.</li>
+                    <li>Utilized AI-assisted development tools for coding support, debugging, documentation, and task
+                        completion.</li>
+                </ul>
+            </div>
+            <!-- Experience 2 -->
+            <div class="experience-card">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title">Data Analyst Trainee</div>
+                        <div class="exp-company">Smartwork Solutions</div>
+                    </div>
+                    <div>
+                        <div class="exp-date">March 2024 - June 2024</div>
+                        <div class="exp-location">Bangalore, India</div>
+                    </div>
+                </div>
+                <ul>
+                    <li>Analysed trends in loan distribution across a dataset of over 10,000 records leveraging the ETL
+                        process, resulting in a 15% improvement in data accuracy.</li>
+                    <li>Engineered data models to enhance visualizations in charts and graphs, improving report clarity
+                        by 20%.</li>
+                    <li>Detected a 12% deviation in individual customer norms by measuring the variations.</li>
+                    <li>Collaborated with cross-functional teams to implement data-driven strategies, contributing to a
+                        10% increase in overall efficiency.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <h2>Projects</h2>
+        </div>
+        <div class="project-grid">
+            <!-- Project 1 - React Web Application -->
+            <div class="project-card">
+                <div>
+                    <div class="project-icon">⚛️</div>
+                    <h3>React Web Application <span>E-Commerce Platform</span></h3>
+                    <p>Responsive web application utilizing React components and Postman API with HTTP connection
+                        requests, resulting in a 30% faster load time. Integrated third-party APIs and PayPal secure
+                        payments.</p>
+                    <div class="tech-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Postman API</span>
+                        <span class="tag">PayPal</span>
+                        <span class="tag">REST</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="#">Live App →</a>
+                    <a href="#">Learn More</a>
+                </div>
+            </div>
+            <!-- Project 2 - Spotify Song Prediction ML Model -->
+            <div class="project-card">
+                <div>
+                    <div class="project-icon">🎵</div>
+                    <h3>Spotify Song Prediction <span>ML Model</span></h3>
+                    <p>Developed a machine learning model to predict song popularity with 85% accuracy using Random
+                        Forest and SVM algorithms. Applied Pandas, NumPy, Seaborn, and Matplotlib for analysis.</p>
+                    <div class="tech-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Random Forest</span>
+                        <span class="tag">SVM</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="#">View Project →</a>
+                    <a href="#">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-box">
+            <h2>Contact</h2>
+            <p class="subtitle">Have a question or want to work together? Leave your details and I'll get back to you as
+                soon as possible.</p>
+            <form action="https://formspree.io/f/xdoprgpv" method="POST">
+                <div class="input-group">
+                    <label>Name</label>
+                    <input type="text" name="name" required placeholder="Your name">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="you@email.com">
+                </div>
+                <div class="input-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="4" required placeholder="Tell me about your project..."></textarea>
+                </div>
+                <button type="submit" class="btn-cyber" style="width: 100%; text-align: center;">Send Message</button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-socials">
+            <a href="https://github.com/santhoshrepository" target="_blank">GitHub</a>
+            <a href="https://linkedin.com/in/santhosh0509" target="_blank">LinkedIn</a>
+            <a href="mailto:santhosh05092001@gmail.com" target="_blank">Email</a>
+            <a href="#home">Home</a>
+        </div>
+        <p class="copyright">SANTHOSH KUMAR ©2024</p>
+    </footer>
+    <!-- Interactive Scripts -->
+    <script>
+        // Mouse Tracking Glow Effect
+        const glow = document.getElementById('mouseGlow');
+        document.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+        // Smooth navigation highlight
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function (e) {
+                document.querySelectorAll('nav a').forEach(l => l.style.color = '');
+                this.style.color = '#f9fafb';
+            });
+        });
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function (e) {
+            const name = this.querySelector('input[name="name"]').value.trim();
+            const email = this.querySelector('input[name="email"]').value.trim();
+            const message = this.querySelector('textarea[name="message"]').value.trim();
+            if (!name || !email || !message) {
+                e.preventDefault();
+                alert('Please fill in all fields.');
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                e.preventDefault();
+                alert('Please enter a valid email address.');
+                return;
+            }
+        });
+    </script>
+</body>
+
+</html>
