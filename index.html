@@ -60,6 +60,7 @@
             0% {
                 background-position: 0 0;
             }
+
             100% {
                 background-position: 0 100%;
             }
@@ -233,6 +234,7 @@
                 opacity: 0;
                 transform: scale(0.95);
             }
+
             to {
                 opacity: 1;
                 transform: scale(1);
@@ -394,7 +396,7 @@
             color: var(--text-main);
         }
 
-        /* Skills with Gradient Border - FIXED TAP ISSUES */
+        /* Skills - No hover effects */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -408,7 +410,7 @@
             border-radius: 16px;
             padding: 1.5rem 1rem;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: none;
             background-image: linear-gradient(#121212, #121212),
                 radial-gradient(circle at top left, #51a2e9, #ff4d5a);
             background-origin: border-box;
@@ -417,23 +419,23 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            /* Fix tap issues */
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
-            cursor: pointer;
+            cursor: default;
             user-select: none;
             position: relative;
             z-index: 1;
         }
 
+        /* No hover effects - removed completely */
+        .skill-item:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
         .skill-item:active {
             transform: scale(0.95);
             transition: transform 0.1s ease;
-        }
-
-        .skill-item:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 10px 30px rgba(81, 162, 233, 0.15);
         }
 
         .skill-item img {
@@ -442,7 +444,6 @@
             margin-bottom: 0.6rem;
             object-fit: contain;
             pointer-events: none;
-            /* Prevent image from blocking taps */
         }
 
         .skill-item .name {
@@ -452,11 +453,11 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             pointer-events: none;
-            /* Prevent text from blocking taps */
         }
 
+        /* Remove stagger effect */
         .skills-grid>div:nth-child(3n+2) {
-            transform: translateY(-15px);
+            transform: none;
         }
 
         /* Projects Section */
@@ -737,10 +738,6 @@
             display: block;
         }
 
-        .form-hidden {
-            display: none !important;
-        }
-
         /* Spinner */
         .spinner {
             display: none;
@@ -811,10 +808,6 @@
                 grid-template-columns: repeat(3, 1fr);
             }
 
-            .skills-grid>div:nth-child(3n+2) {
-                transform: translateY(0);
-            }
-
             .hero h1 {
                 font-size: 2.8rem;
             }
@@ -832,7 +825,6 @@
                 gap: 0.25rem;
             }
 
-            /* Show hamburger on tablet */
             .hamburger {
                 display: flex;
             }
@@ -844,11 +836,14 @@
 
         @media (max-width: 600px) {
             .skills-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, 1fr);
+                justify-items: center;
             }
 
-            .skills-grid>div:nth-child(3n+2) {
-                transform: translateY(0);
+            .skills-grid>div:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                justify-self: center;
+                max-width: 50%;
             }
 
             .profile-photo-wrapper {
@@ -892,10 +887,18 @@
             .skills-grid {
                 grid-template-columns: 1fr 1fr;
                 gap: 0.8rem;
+                justify-items: center;
+            }
+
+            .skills-grid>div:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                justify-self: center;
+                max-width: 50%;
             }
 
             .skill-item {
                 padding: 1rem 0.5rem;
+                width: 100%;
             }
 
             .skill-item img {
@@ -1138,15 +1141,15 @@
         </div>
     </section>
 
-    <!-- Contact Section with Forminit -->
+    <!-- Contact Section - Forminit with CORRECT URL -->
     <section class="contact-section" id="contact">
         <div class="contact-box">
             <h2>Contact</h2>
             <p class="subtitle">Have a question or want to work together? Leave your details and I'll get back to you as
                 soon as possible.</p>
 
-            <!-- Form -->
-            <form id="contactForm" action="https://forminit.com/5c61zg4fbmf" method="POST">
+            <!-- Form - Using Forminit with /f/ in URL -->
+            <form id="contactForm" action="https://forminit.com/f/5c61zg4fbmf" method="POST">
                 <div class="input-group">
                     <label>Name</label>
                     <input type="text" id="user_name" name="fi-sender-fullName" required placeholder="Your name">
@@ -1160,6 +1163,7 @@
                     <textarea id="user_message" name="fi-text-message" rows="4" required
                         placeholder="Tell me about your project..."></textarea>
                 </div>
+                <input type="hidden" name="fi-redirect" value="https://santhosh-kumar0509.github.io/5/?success=true">
                 <button type="submit" class="btn-cyber" id="submitBtn"
                     style="width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
                     <span id="btnText">Send Message</span>
@@ -1216,7 +1220,6 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Close mobile menu on link click
         document.querySelectorAll('.nav-links-mobile a').forEach(link => {
             link.addEventListener('click', closeMenu);
         });
@@ -1225,23 +1228,18 @@
         // NAVIGATION HIGHLIGHT
         // ============================================
         document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(link => {
-            link.addEventListener('click', function(e) {
+            link.addEventListener('click', function (e) {
                 document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(l => l.style.color = '');
                 this.style.color = '#f9fafb';
             });
         });
 
         // ============================================
-        // FORMINIT - FIXED: Using standard form POST
+        // FORMINIT FORM HANDLING
         // ============================================
-
-        // Get the form
         const contactForm = document.getElementById('contactForm');
 
-        contactForm.addEventListener('submit', function(e) {
-            // Don't prevent default - let the form submit normally
-            // The form action is set to Forminit's endpoint
-
+        contactForm.addEventListener('submit', function (e) {
             const name = document.getElementById('user_name').value.trim();
             const email = document.getElementById('user_email').value.trim();
             const message = document.getElementById('user_message').value.trim();
@@ -1249,7 +1247,6 @@
             const btnText = document.getElementById('btnText');
             const spinner = document.getElementById('spinner');
 
-            // Validate
             if (!name || !email || !message) {
                 e.preventDefault();
                 alert('Please fill in all fields.');
@@ -1261,29 +1258,21 @@
                 return false;
             }
 
-            // Show loading state
             btn.disabled = true;
             btnText.textContent = 'Sending...';
             spinner.classList.add('active');
 
-            // The form will submit to Forminit via standard POST
-            // Forminit will handle the rest and redirect back
-            // The success will be shown on return
-
             return true;
         });
 
-        // Check if we came back from Forminit success
-        // Forminit redirects back with a success parameter
-        window.addEventListener('load', function() {
+        // Check for success parameter on page load
+        window.addEventListener('load', function () {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('success') === 'true') {
-                // Hide form, show success
                 const form = document.getElementById('contactForm');
                 const successMsg = document.getElementById('successMsg');
                 form.style.display = 'none';
                 successMsg.classList.add('show');
-                // Clean up URL
                 window.history.replaceState({}, document.title, window.location.pathname);
             }
         });
